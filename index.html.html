@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulario – Vivienda Estudiantil Tijuana</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f0e8;
+    --card: #fffdf8;
+    --ink: #1a1208;
+    --muted: #6b6050;
+    --accent: #c84b1f;
+    --accent-light: #fceee8;
+    --border: #ddd5c4;
+    --radius: 12px;
+  }
+
+  body {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .wrapper {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    line-height: 1.15;
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 520px;
+  }
+
+  /* Contexto */
+  .context-box {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2.5rem;
+    font-size: 13.5px;
+    color: #5a2a10;
+    line-height: 1.7;
+  }
+
+  .context-box strong {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  /* Preguntas */
+  .question {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    transition: box-shadow 0.2s;
+  }
+
+  .question:focus-within {
+    box-shadow: 0 0 0 3px rgba(200,75,31,0.12);
+    border-color: var(--accent);
+  }
+
+  .q-num {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  label {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+
+  input[type="text"],
+  input[type="email"],
+  textarea,
+  select {
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+
+  input[type="text"]:focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--accent);
+    background: #fff;
+  }
+
+  textarea { min-height: 90px; }
+
+  /* Escala */
+  .scale {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .scale input { display: none; }
+
+  .scale label {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    margin: 0;
+    transition: all 0.15s;
+    color: var(--muted);
+    background: var(--bg);
+  }
+
+  .scale input:checked + label {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .scale label:hover { border-color: var(--accent); color: var(--accent); }
+
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* Opciones radio / checkbox */
+  .options { display: flex; flex-direction: column; gap: 8px; }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--bg);
+  }
+
+  .option:hover { border-color: var(--accent); background: var(--accent-light); }
+
+  .option input { accent-color: var(--accent); width: 16px; height: 16px; flex-shrink: 0; }
+
+  .option span { font-size: 14px; }
+
+  /* Botón */
+  .submit-wrap { margin-top: 2.5rem; text-align: center; }
+
+  button[type="submit"] {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    padding: 14px 48px;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: transform 0.15s, background 0.15s;
+  }
+
+  button[type="submit"]:hover { background: #a83a14; transform: translateY(-1px); }
+  button[type="submit"]:active { transform: scale(0.98); }
+
+  /* Gracias */
+  .thanks {
+    display: none;
+    text-align: center;
+    padding: 3rem 1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-top: 1rem;
+  }
+
+  .thanks h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .thanks p { font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="header">
+    <span class="tag">Fase 1 — Empatizar</span>
+    <h1>Vivienda estudiantil en Tijuana</h1>
+    <p class="subtitle">Este cuestionario es parte de un proyecto de diseño centrado en el usuario. Tus respuestas son anónimas y nos ayudarán a entender mejor los problemas que enfrentan los estudiantes al buscar vivienda.</p>
+  </div>
+
+  <div class="context-box">
+    <strong>Contexto</strong>
+    La búsqueda de vivienda en Tijuana se ha convertido en un verdadero problema: rentas altas, publicaciones falsas, zonas inseguras y una gran diferencia entre lo que muestran los anuncios y la realidad. Muchos estudiantes pierden tiempo y dinero en el proceso.
+  </div>
+
+  <form id="form" action="https://formspree.io/f/mzdooeva" method="POST">
+
+    <!-- P1 -->
+    <div class="question">
+      <div class="q-num">Pregunta 1</div>
+      <label>¿Actualmente rentas en Tijuana o estás buscando dónde vivir?</label>
+      <div class="options">
+        <label class="option"><input type="radio" name="p1" value="Sí, actualmente rento"><span>Sí, actualmente rento</span></label>
+        <label class="option"><input type="radio" name="p1" value="Estoy buscando donde vivir"><span>Estoy buscando dónde vivir</span></label>
+        <label class="option"><input type="radio" name="p1" value="Ninguna de las dos"><span>Ninguna de las dos</span></label>
+      </div>
+    </div>
+
+    <!-- P2 -->
+    <div class="question">
+      <div class="q-num">Pregunta 2</div>
+      <label>¿Qué aplicaciones o medios utilizas normalmente para buscar renta?</label>
+      <div class="options">
+        <label class="option"><input type="checkbox" name="p2" value="Facebook Marketplace"><span>Facebook Marketplace</span></label>
+        <label class="option"><input type="checkbox" name="p2" value="Sitios web (Inmuebles24, Vivanuncios...)"><span>Sitios web (Inmuebles24, Vivanuncios...)</span></label>
+        <label class="option"><input type="checkbox" name="p2" value="Carteles en la calle"><span>Carteles en la calle</span></label>
+        <label class="option"><input type="checkbox" name="p2" value="Recomendaciones de amigos"><span>Recomendaciones de amigos</span></label>
+        <label class="option"><input type="checkbox" name="p2" value="Otro"><span>Otro</span></label>
+      </div>
+    </div>
+
+    <!-- P3 -->
+    <div class="question">
+      <div class="q-num">Pregunta 3</div>
+      <label>En una escala del 1 al 5, ¿qué tan difícil te ha resultado encontrar una opción que se ajuste a tu presupuesto de estudiante?</label>
+      <div class="scale">
+        <input type="radio" name="p3" id="s1" value="1"><label for="s1">1</label>
+        <input type="radio" name="p3" id="s2" value="2"><label for="s2">2</label>
+        <input type="radio" name="p3" id="s3" value="3"><label for="s3">3</label>
+        <input type="radio" name="p3" id="s4" value="4"><label for="s4">4</label>
+        <input type="radio" name="p3" id="s5" value="5"><label for="s5">5</label>
+      </div>
+      <div class="scale-labels"><span>Muy fácil</span><span>Muy difícil</span></div>
+    </div>
+
+    <!-- P4 -->
+    <div class="question">
+      <div class="q-num">Pregunta 4</div>
+      <label>¿Alguna vez te has encontrado con una publicación que resultó ser falsa o una estafa? Cuéntanos brevemente qué pasó.</label>
+      <textarea name="p4" placeholder="Escribe aquí tu experiencia..."></textarea>
+    </div>
+
+    <!-- P5 -->
+    <div class="question">
+      <div class="q-num">Pregunta 5</div>
+      <label>Al buscar casa, ¿qué información consideras que falta en las aplicaciones actuales?</label>
+      <div class="options">
+        <label class="option"><input type="checkbox" name="p5" value="Opiniones de vecinos"><span>Opiniones de vecinos</span></label>
+        <label class="option"><input type="checkbox" name="p5" value="Historial del dueño"><span>Historial del dueño</span></label>
+        <label class="option"><input type="checkbox" name="p5" value="Seguridad de la calle de noche"><span>Seguridad de la calle de noche</span></label>
+        <label class="option"><input type="checkbox" name="p5" value="Rutas de transporte real"><span>Rutas de transporte real</span></label>
+        <label class="option"><input type="checkbox" name="p5" value="Otro"><span>Otro</span></label>
+      </div>
+    </div>
+
+    <!-- P6 -->
+    <div class="question">
+      <div class="q-num">Pregunta 6</div>
+      <label>¿Has tenido problemas con cobros inesperados o injustos por parte de arrendadores?</label>
+      <div class="options">
+        <label class="option"><input type="radio" name="p6" value="Sí"><span>Sí</span></label>
+        <label class="option"><input type="radio" name="p6" value="No"><span>No</span></label>
+        <label class="option"><input type="radio" name="p6" value="No he rentado todavía"><span>No he rentado todavía</span></label>
+      </div>
+    </div>
+
+    <!-- P7 -->
+    <div class="question">
+      <div class="q-num">Pregunta 7</div>
+      <label>Si existiera una app con reseñas reales de otros estudiantes que vivieron ahí antes, ¿qué tan útil sería para ti?</label>
+      <div class="scale">
+        <input type="radio" name="p7" id="u1" value="1"><label for="u1">1</label>
+        <input type="radio" name="p7" id="u2" value="2"><label for="u2">2</label>
+        <input type="radio" name="p7" id="u3" value="3"><label for="u3">3</label>
+        <input type="radio" name="p7" id="u4" value="4"><label for="u4">4</label>
+        <input type="radio" name="p7" id="u5" value="5"><label for="u5">5</label>
+      </div>
+      <div class="scale-labels"><span>Nada útil</span><span>Muy útil</span></div>
+    </div>
+
+    <!-- P8 -->
+    <div class="question">
+      <div class="q-num">Pregunta 8</div>
+      <label>¿Qué servicios o características son indispensables para ti cerca de tu zona de vivienda?</label>
+      <div class="options">
+        <label class="option"><input type="checkbox" name="p8" value="Cercanía a la universidad"><span>Cercanía a la universidad</span></label>
+        <label class="option"><input type="checkbox" name="p8" value="Lavanderías"><span>Lavanderías</span></label>
+        <label class="option"><input type="checkbox" name="p8" value="Buena iluminación pública"><span>Buena iluminación pública</span></label>
+        <label class="option"><input type="checkbox" name="p8" value="Transporte público cercano"><span>Transporte público cercano</span></label>
+        <label class="option"><input type="checkbox" name="p8" value="Tiendas y supermercados"><span>Tiendas y supermercados</span></label>
+        <label class="option"><input type="checkbox" name="p8" value="Otro"><span>Otro</span></label>
+      </div>
+    </div>
+
+    <!-- P9 -->
+    <div class="question">
+      <div class="q-num">Pregunta 9</div>
+      <label>¿Estarías dispuesto a compartir tu reseña (buena o mala) sobre un lugar donde viviste para ayudar a otros estudiantes?</label>
+      <div class="options">
+        <label class="option"><input type="radio" name="p9" value="Sí, sin problema"><span>Sí, sin problema</span></label>
+        <label class="option"><input type="radio" name="p9" value="Sí, pero de forma anónima"><span>Sí, pero de forma anónima</span></label>
+        <label class="option"><input type="radio" name="p9" value="No, prefiero no hacerlo"><span>No, prefiero no hacerlo</span></label>
+      </div>
+    </div>
+
+    <!-- P10 -->
+    <div class="question">
+      <div class="q-num">Pregunta 10</div>
+      <label>¿Hay algo más que te gustaría que una aplicación de rentas hiciera por ti, además de mostrarte fotos del lugar?</label>
+      <textarea name="p10" placeholder="Escribe aquí tu respuesta..."></textarea>
+    </div>
+
+    <div class="submit-wrap">
+      <button type="submit">Enviar respuestas</button>
+    </div>
+
+  </form>
+
+  <div class="thanks" id="thanks">
+    <h2>Muchas gracias</h2>
+    <p>Tu respuesta fue registrada. Nos ayuda a diseñar una mejor solución para estudiantes en Tijuana.</p>
+  </div>
+
+</div>
+
+<script>
+  const form = document.getElementById('form');
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const btn = form.querySelector('button[type="submit"]');
+    btn.textContent = 'Enviando...';
+    btn.disabled = true;
+
+    const data = new FormData(form);
+
+    try {
+      const res = await fetch('https://formspree.io/f/mzdooeva', {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        form.style.display = 'none';
+        document.getElementById('thanks').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        btn.textContent = 'Error al enviar, intenta de nuevo';
+        btn.disabled = false;
+      }
+    } catch (err) {
+      btn.textContent = 'Error de conexión, intenta de nuevo';
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
